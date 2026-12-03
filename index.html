@@ -3,120 +3,107 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Some Vivahh by GroomFit — Hindu Wedding Invitation Websites, Made for Your Family</title>
-<meta name="description" content="A 3D book wedding invitation website for your family, opened straight from WhatsApp. Every function, every venue, one link. Ready in 3 days.">
+<title>Some Vivahh by GroomFit — Wedding Invitation Websites, Made for Your Family</title>
+<meta name="description" content="A wedding invitation website made by hand for your family, opened straight from WhatsApp. Every function, every venue, one link. Ready in 3 days.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <canvas id="petals"></canvas>
 
 <header class="site"><div class="wrap">
+  <nav class="main"><a href="#how">How it works</a><a href="#demos">Designs</a></nav>
   <a class="logo" href="./">Some Vivahh<small>by GroomFit</small></a>
-  <nav class="main">
-    <a href="#how">How it works</a>
-    <a href="#designs">Designs</a>
-    <a href="#pricing">Pricing</a>
-    <a href="#faq">FAQ</a>
-    <a class="btn" href="#request">Request a slot</a>
-  </nav>
+  <nav class="main"><a href="#plans">Plans</a><a class="btn" href="#request">Request a slot</a></nav>
 </div></header>
 
-<section class="hero"><div class="wrap grid">
-  <div>
-    <div class="eyebrow">Wedding invitation websites</div>
-    <h1>Your wedding, opened like a book.</h1>
-    <p class="lead">Every function, time and venue in one link. Your family sends it on WhatsApp and it opens on any phone in seconds. No app, no login.</p>
-    <div class="cta">
-      <a class="btn maroon" href="#request">Request a slot</a>
-      <a class="btn ghost" href="invite.html" target="_blank" rel="noopener">Open the live demo</a>
-    </div>
-    <p class="proof">Ready in 3 days · Two rounds of changes · Your link for life</p>
+<section class="hero">
+  <div class="wrap">
+    <h1>We turn your wedding into a link your whole family will open.</h1>
+    <div class="tag">Made by hand · Delivered on WhatsApp</div>
+    <div class="cta"><a class="btn" href="#plans">Start my invitation</a></div>
   </div>
-  <div class="phone"><iframe src="invite.html" title="Live invitation demo" loading="lazy"></iframe></div>
-</div></section>
+  <div class="haveli-wrap"><svg id="haveli" viewBox="0 0 360 500" role="img" aria-label="An illustrated haveli whose windows light up and send out invitations"></svg></div>
+</section>
 
-<div class="marquee"><div><span>Haldi</span><span>✦</span><span>Mehendi</span><span>✦</span><span>Sangeet</span><span>✦</span><span>Pheras</span><span>✦</span><span>Reception</span><span>✦</span><span>Haldi</span><span>✦</span><span>Mehendi</span><span>✦</span><span>Sangeet</span><span>✦</span><span>Pheras</span><span>✦</span><span>Reception</span><span>✦</span><span>Haldi</span><span>✦</span><span>Mehendi</span><span>✦</span><span>Sangeet</span><span>✦</span><span>Pheras</span><span>✦</span><span>Reception</span><span>✦</span><span>Haldi</span><span>✦</span><span>Mehendi</span><span>✦</span><span>Sangeet</span><span>✦</span><span>Pheras</span><span>✦</span><span>Reception</span><span>✦</span></div></div>
+<div class="strip"><div class="track" id="track"></div></div>
 
 <section class="tint"><div class="wrap">
-  <div class="sec-head">
-    <div class="eyebrow">Made for Indian families</div>
-    <h2>Because Nani should be able to open it.</h2>
-    <p class="lead">One tap on the link in a WhatsApp chat. Nothing to install, nothing to learn.</p>
+  <div class="stats">
+    <div class="stat"><b data-count="3">0</b><span>days to your invite</span></div>
+    <div class="stat"><b data-count="2">0</b><span>rounds of changes</span></div>
+    <div class="stat"><b data-count="0">0</b><span>apps for guests to install</span></div>
+    <div class="stat"><b>∞</b><span>your link, for life</span></div>
   </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="sec-head c"><div class="eyebrow">How it works</div><h2>Three steps. No design skills needed.</h2><p class="lead">You tell us about the wedding. We make it. Your family opens one link.</p></div>
+  <div class="steps">
+    <div class="step"><i>01</i><h3>Choose your design &amp; plan.</h3><p>Pick a look, and how personal you want it: as it is, redesigned around your family, or fully bespoke.</p>
+      <div class="mock"><div class="row"><span>Design</span><span>Kitab</span></div><div class="row"><span>Plan</span><span>Signature</span></div><div class="row"><span>Functions</span><span>Haldi · Sangeet · Pheras</span></div></div></div>
+    <div class="step"><i>02</i><h3>We create it.</h3><p>Fill a short briefing at your own pace. A real designer builds it, and you review a private draft before anyone sees it.</p>
+      <div class="mock"><div class="row"><span>Names</span><span id="m-names">&nbsp;</span></div><div class="row"><span>Date</span><span id="m-date">&nbsp;</span></div><div class="row"><span>Venue</span><span id="m-venue">&nbsp;</span></div><div class="saved" id="m-saved" hidden>✓ Saved automatically</div></div></div>
+    <div class="step"><i>03</i><h3>Share one link.</h3><p>Send it on WhatsApp. Guests reply in seconds and every RSVP lands in one place.</p>
+      <div class="mock"><div class="row" style="border:0"><span class="live">● LIVE</span><span>Replies: <b id="m-count">0</b> guests</span></div>
+        <div class="rsvp-row" data-g="2"><span>Mehra family</span><span class="pill ok">Joyfully accepts · 2</span></div>
+        <div class="rsvp-row" data-g="3"><span>Sharma family</span><span class="pill ok">Joyfully accepts · 3</span></div>
+        <div class="rsvp-row" data-g="0"><span>Gupta family</span><span class="pill no">Regretfully declines</span></div></div></div>
+  </div>
+</div></section>
+
+<section class="env-sec" id="demos"><div class="wrap">
+  <div class="eyebrow">Real demos</div>
+  <h2>Tap the envelope to see it open.</h2>
+  <p class="lead">Open each design on your phone exactly as your guests will.</p>
+  <div class="tabs"><button data-k="Kitab" class="on">Kitab</button><button data-k="Mehrab">Mehrab</button><button data-k="Suraj">Suraj</button></div>
+  <div class="envelope" id="env">
+    <div class="back"></div>
+    <div class="card"><b id="env-title">Kitab</b><small id="env-desc"></small><a id="env-link" href="invite.html" target="_blank" rel="noopener">Open live demo</a></div>
+    <div class="front"></div><div class="flap"></div><div class="wax">V&amp;K</div>
+  </div>
+  <div class="env-hint">Tap the envelope</div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head c"><div class="eyebrow">Made for Indian families</div><h2>Because Nani should be able to open it.</h2></div>
   <div class="feat">
-    <div><h3>Opens in seconds</h3><p>Straight from the chat, on any phone. No app and no login.</p></div>
-    <div><h3>Every function, one link</h3><p>Haldi, sangeet, pheras and reception, each on its own page with time and place.</p></div>
-    <div><h3>One tap to the venue</h3><p>The map is inside the invite, so nobody calls to ask “venue kahan hai?”.</p></div>
+    <div><h3>Opens in seconds</h3><p>Straight from the chat on any phone. No app, no login.</p></div>
+    <div><h3>Every function, one link</h3><p>Haldi, sangeet, pheras and reception on their own pages with time and place.</p></div>
+    <div><h3>One tap to the venue</h3><p>The map is inside, so nobody calls to ask “venue kahan hai?”.</p></div>
     <div><h3>Both families</h3><p>Each side sends its own link: same design, their names first, only their events.</p></div>
     <div><h3>Update the same link</h3><p>Venue changed or a time moved? We edit it live. No reprinting.</p></div>
     <div><h3>A real person on WhatsApp</h3><p>You talk to us, not a bot, whenever you need a change.</p></div>
   </div>
 </div></section>
 
-<section id="how"><div class="wrap">
-  <div class="sec-head"><div class="eyebrow">How it works</div><h2>Four steps. No design skills needed.</h2></div>
-  <div class="steps">
-    <div class="step"><i>01</i><h3>Send your request</h3><p>It opens in WhatsApp already written. You only press send.</p></div>
-    <div class="step"><i>02</i><h3>We offer a slot</h3><p>A person replies with the next slot we can give you.</p></div>
-    <div class="step"><i>03</i><h3>Share your details</h3><p>Names, functions, venues, family. Pay once the slot is yours.</p></div>
-    <div class="step"><i>04</i><h3>Your invite arrives</h3><p>Within 3 days of your details. Send one link to everyone.</p></div>
+<section class="tint" id="plans"><div class="wrap">
+  <div class="sec-head c"><div class="eyebrow">Plans</div><h2>Three levels of personalisation.</h2><p class="lead">One payment per wedding. Pick how much of it is made around your family.</p></div>
+  <div class="plans">
+    <div class="plan"><div class="tag">Essential</div><h3>As it is</h3><div class="pr">₹9,999</div><div class="sub">This design, with all your details</div>
+      <ul><li>Your names, dates and venues</li><li>Every function on its own page</li><li>Map and directions inside</li><li>RSVP built in</li><li>One round of changes</li></ul><a class="btn dark" href="#request">Request a slot</a></div>
+    <div class="plan pop"><div class="tag">Most chosen · Signature</div><h3>Made around you</h3><div class="pr">₹15,999</div><div class="sub">Redesigned around your wedding</div>
+      <ul><li>Everything in Essential</li><li>Your family painted into each function</li><li>Initials on the seal and logo</li><li>Your song as the pages turn</li><li>Two rounds of changes</li><li>Matching Save the Date included</li></ul><a class="btn" href="#request">Request a slot</a></div>
+    <div class="plan"><div class="tag">Shahi</div><h3>Bespoke</h3><div class="pr">₹29,999</div><div class="sub">Designed from a blank page</div>
+      <ul><li>Everything in Signature</li><li>A fully original concept</li><li>Guest dashboard included</li><li>Both families' invites included</li><li>Unlimited languages</li></ul><a class="btn dark" href="#request">Request a slot</a></div>
+  </div>
+  <div class="addons">
+    <div class="addon"><span>Wedding Wardrobe guide</span><span class="p">₹1,199</span></div>
+    <div class="addon"><span>Invite for the other side</span><span class="p">₹1,500</span></div>
+    <div class="addon"><span>Guest dashboard</span><span class="p">₹2,999</span></div>
+    <div class="addon"><span>Express delivery (24h)</span><span class="p">₹1,999</span></div>
   </div>
 </div></section>
 
-<section id="designs" class="tint"><div class="wrap">
-  <div class="sec-head"><div class="eyebrow">Designs</div><h2>Start with a design you love.</h2><p class="lead">Each one is personalised with your names, family and functions.</p></div>
-  <div class="cards">
-    <div class="card">
-      <div class="art" style="background:#f3eadb"><svg viewBox="0 0 120 120" width="120"><circle cx="60" cy="60" r="54" fill="#8a1c2c"/><circle cx="60" cy="60" r="46" fill="none" stroke="#d9a441" stroke-width="2"/><text x="60" y="68" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="26" font-weight="700" fill="#f3d58a">V&amp;K</text></svg></div>
-      <div class="body"><div class="tag">Hindu wedding · 3D book</div><h3>Kitab</h3><p>Pages turn like paper and each scene paints itself in. One page per function.</p><div class="price">₹15,999</div><a class="btn" href="invite.html" target="_blank" rel="noopener">Open the demo</a></div>
-    </div>
-    <div class="card soon">
-      <div class="art" style="background:#e7d3f0"><svg viewBox="0 0 120 120" width="100"><path d="M10 110V60Q10 15 60 15Q110 15 110 60V110Z" fill="#f6ebfa" stroke="#6b2f86" stroke-width="3"/></svg></div>
-      <div class="body"><div class="tag">Hindu wedding · Coming soon</div><h3>Mehrab</h3><p>A palace-arch design with a swipe-to-open gate.</p><div class="price">₹15,999</div><a class="btn ghost" href="#request">Join the waitlist</a></div>
-    </div>
-    <div class="card soon">
-      <div class="art" style="background:#fbe9a6"><svg viewBox="0 0 120 120" width="100"><circle cx="60" cy="60" r="40" fill="#f2a900"/><circle cx="60" cy="60" r="20" fill="#fff4cf"/></svg></div>
-      <div class="body"><div class="tag">Save the Date · Coming soon</div><h3>Suraj</h3><p>A one-screen reveal to send months before the invitation.</p><div class="price">₹978</div><a class="btn ghost" href="#request">Join the waitlist</a></div>
-    </div>
-  </div>
-</div></section>
-
-<section id="pricing"><div class="wrap">
-  <div class="sec-head"><div class="eyebrow">Pricing</div><h2>One price. Add only what your family needs.</h2></div>
-  <div class="price-box">
-    <div class="price-main">
-      <div class="eyebrow">Invitation</div>
-      <div class="big">₹15,999</div>
-      <ul>
-        <li>Your design, made for one family</li>
-        <li>Every function on its own page</li>
-        <li>Two rounds of changes</li>
-        <li>Map and directions inside the invite</li>
-        <li>RSVP built in</li>
-        <li>Your link for life</li>
-      </ul>
-      <a class="btn" style="background:#fff;color:#1c1714" href="#request">Request a slot</a>
-    </div>
-    <div class="addons">
-      <div class="addon"><div><b>Wedding Wardrobe</b><small>What to wear to every function.</small></div><span class="p">₹1,199</span></div>
-      <div class="addon"><div><b>Invite for the other side</b><small>Same design, their names first, only their events.</small></div><span class="p">₹1,500</span></div>
-      <div class="addon"><div><b>Guest dashboard</b><small>Guest list, personal links, RSVPs in one place.</small></div><span class="p">₹2,999</span></div>
-      <div class="addon"><div><b>Matching Save the Date</b><small>One-screen version to send months before.</small></div><span class="p">₹978</span></div>
-      <div class="addon"><div><b>Couple caricature</b><small>On every function page, from your photos.</small></div><span class="p">₹600</span></div>
-    </div>
-  </div>
-</div></section>
-
-<section id="faq" class="tint"><div class="wrap">
+<section id="faq"><div class="wrap">
   <div class="sec-head"><div class="eyebrow">Questions</div><h2>Before you decide.</h2></div>
   <details><summary>Do my guests need to install anything?</summary><p>No. The invite is a link. It opens in the phone's browser straight from WhatsApp.</p></details>
-  <details><summary>Can I change the venue or time later?</summary><p>Yes. Two rounds of changes are included, and we update the same link. Everyone who has it sees the new details.</p></details>
+  <details><summary>Can I change the venue or time later?</summary><p>Yes. We update the same link, so everyone who has it sees the new details.</p></details>
   <details><summary>Does it work for more than one function?</summary><p>Yes. Each function gets its own page with date, time, venue and a directions button.</p></details>
   <details><summary>How long does the link last?</summary><p>For life. You can open it again on your first anniversary.</p></details>
-  <details><summary>How do I pay?</summary><p>Only after we offer you a slot. We will share the payment details on WhatsApp.</p></details>
-  <details><summary>Can both families have their own invite?</summary><p>Yes. The other side's invite is an add-on: same design, their names first, only their events.</p></details>
+  <details><summary>How do I pay?</summary><p>Only after we offer you a slot. We share the payment details on WhatsApp.</p></details>
+  <details><summary>Is a digital invitation acceptable for a wedding?</summary><p>Yes. Families increasingly send one link to everyone, and often alongside a printed card for elders.</p></details>
 </div></section>
 
 <section class="request" id="request"><div class="wrap">
@@ -125,35 +112,13 @@
   <form id="req">
     <input name="names" placeholder="Your names (e.g. Vivaan &amp; Kavya)" required>
     <input name="date" placeholder="Wedding date" required>
-    <select name="design"><option>Kitab</option><option>Mehrab (waitlist)</option></select>
+    <select name="plan"><option>Essential</option><option selected>Signature</option><option>Shahi</option></select>
     <button class="btn" type="submit">Continue on WhatsApp</button>
   </form>
 </div></section>
 
 <footer><div class="wrap"><span>© Some Vivahh by GroomFit. Original text and artwork.</span><span>Invitations made by hand, delivered as a link.</span></div></footer>
 
-<script>
-  // Replace with your own WhatsApp number (country code, no +).
-  const WHATSAPP_NUMBER = "910000000000";
-  document.getElementById("req").addEventListener("submit", function (e) {
-    e.preventDefault();
-    const f = new FormData(e.target);
-    const msg = `Hi Some Vivahh, I would like to request a slot.\nNames: ${f.get("names")}\nWedding date: ${f.get("date")}\nDesign: ${f.get("design")}\n\nWhen is the next slot you can give me?`;
-    window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg), "_blank");
-  });
-</script>
-<script>
-  // scroll reveals
-  document.querySelectorAll(".sec-head,.feat>div,.step,.card,.price-main,.addon,details,.stat").forEach((el,i)=>{el.classList.add("reveal");el.style.setProperty("--rd",(i%4)*0.08+"s")});
-  const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
-  document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
-  // drifting marigold petals
-  (function(){const cv=document.getElementById("petals");if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-    const x=cv.getContext("2d");let W,H;const cols=["#f2a900","#e8751a","#c2185b","#f6c453"];
-    const size=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};size();addEventListener("resize",size);
-    const P=Array.from({length:18},(_,i)=>({x:Math.random()*W,y:Math.random()*H,r:3+Math.random()*3,vy:.35+Math.random()*.6,vx:-.2+Math.random()*.4,a:Math.random()*6,va:(Math.random()-.5)*.04,c:cols[i%4]}));
-    (function loop(){x.clearRect(0,0,W,H);P.forEach(p=>{p.y+=p.vy;p.x+=p.vx+Math.sin(p.a)*.4;p.a+=p.va;if(p.y>H+10){p.y=-10;p.x=Math.random()*W}
-      x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.beginPath();x.ellipse(0,0,p.r,p.r*.55,0,0,6.3);x.fill();x.restore()});requestAnimationFrame(loop)})();})();
-</script>
+<script src="assets/site.js"></script>
 </body>
 </html>
