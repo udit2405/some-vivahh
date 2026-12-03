@@ -25,6 +25,8 @@ body{background:#2a211c;font-family:var(--sans);color:var(--ink);overflow:hidden
 .scene{height:min(44%,340px);width:auto;max-width:100%;border-radius:10px 10px 90px 90px / 10px 10px 40px 40px;margin-bottom:12px;overflow:hidden;flex-shrink:0}
 .seal-wrap{flex-shrink:0}
 .scene *{transform-box:fill-box}
+.scene>g,.scene>path,.scene>rect.rise{filter:url(#pcs)}
+.scene .grain{pointer-events:none}
 .draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
 .active .draw{animation:draw 1.5s ease-out var(--d) forwards}
 .pop{opacity:0;transform:scale(0);transform-origin:center}

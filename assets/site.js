@@ -5,7 +5,7 @@
   /* ---------- haveli hero illustration (original, flat shapes) ---------- */
   const H = $("#haveli");
   if (H) {
-    const wall = "#f4e6dc", trim = "#c9a0a6", gold = "#c9a24f", dark = "#3a1722", warm = "#ffd98a";
+    const wall = "#f4e6dc", trim = "#c9a0a6", gold = "url(#foil)", dark = "#3a1722", warm = "#ffd98a";
     let s = "";
     // roof with scalloped tiles + three chhatris
     s += `<g class="build" style="animation-delay:.2s">
@@ -28,6 +28,7 @@
           <path d="M${x} ${wy + 78} V${wy + 26} Q${x} ${wy} ${x + 30} ${wy} Q${x + 60} ${wy} ${x + 60} ${wy + 26} V${wy + 78}Z" fill="${dark}"/>
           <path class="win-glow" style="animation-delay:${delay}s" d="M${x + 4} ${wy + 76} V${wy + 27} Q${x + 4} ${wy + 5} ${x + 30} ${wy + 5} Q${x + 56} ${wy + 5} ${x + 56} ${wy + 27} V${wy + 76}Z" fill="${warm}"/>
           <g class="env" style="animation-delay:${delay + .3}s"><rect x="${x + 14}" y="${wy + 40}" width="32" height="22" rx="2" fill="#fff"/><path d="M${x + 14} ${wy + 40} L${x + 30} ${wy + 54} L${x + 46} ${wy + 40}" fill="none" stroke="#b3283c" stroke-width="1.5"/><circle cx="${x + 30}" cy="${wy + 52}" r="4" fill="#b3283c"/></g>
+          <g transform="translate(${x + 30} ${wy + 4}) scale(.55) translate(${-(x + 30)} ${-(wy + 4)})">${window.Paper ? Paper.motifs.bow(x + 30, wy + 4, "#fbf4ea") : ""}</g>
           <rect x="${x - 6}" y="${wy + 78}" width="72" height="6" fill="${gold}"/>
           ${[0, 1, 2, 3, 4, 5, 6].map((r) => `<rect x="${x - 4 + r * 10}" y="${wy + 84}" width="2" height="8" fill="${gold}"/>`).join("")}
         </g>`;
@@ -44,7 +45,7 @@
     [[48, 150], [312, 150], [48, 268], [312, 268]].forEach(([x, y], i) => {
       s += `<g class="sway" style="--s:${i * .4}s"><line x1="${x}" y1="${y}" x2="${x}" y2="${y + 78}" stroke="#4a7a3f" stroke-width="1.2"/>${Array.from({ length: 7 }, (_, k) => `<circle cx="${x}" cy="${y + 8 + k * 11}" r="5" fill="${k % 2 ? "#f2a900" : "#e8751a"}"/>`).join("")}</g>`;
     });
-    H.innerHTML = s + `<rect x="10" y="480" width="340" height="8" fill="#c9a24f"/>`;
+    H.innerHTML = (window.Paper ? Paper.defs : "") + s + `<rect x="10" y="480" width="340" height="8" fill="url(#foil)"/>`;
   }
 
   /* ---------- design strip (flat mini arches) ---------- */
@@ -67,6 +68,52 @@
     <b>${n}</b><small>${sub}</small></a>`;
   const track = $("#track");
   if (track) track.innerHTML = designs.concat(designs).map(card).join("");
+
+  /* ---------- collection coverflow (paper-craft designs + video designs) ---------- */
+  const cf = $("#cf");
+  if (cf && window.Paper) {
+    // Video designs: a card is dropped automatically if its file is missing.
+    const VIDEO_DESIGNS = [{ name: "Gulabi Dwaar", tag: "Embossed ivory doors open onto a garden of carnations", video: "assets/designs/gulabi-dwaar.mp4", set: "inv" }];
+    const sets = {
+      inv: VIDEO_DESIGNS.filter((v) => v.set === "inv").concat(Paper.designs),
+      std: Paper.saveTheDates
+    };
+    let curSet = "inv", timer = null, userTouched = false;
+    const label = $("#cf-label"), count = $("#col-count");
+    count.textContent = `${sets.inv.length} invitations · ${sets.std.length} save the dates`;
+    function build(k) {
+      curSet = k;
+      cf.innerHTML = sets[k].map((d, i) => `<div class="cf-item" data-i="${i}">${d.video ? '<em class="badge">MOTION</em>' : ""}<div class="ph">${d.video
+        ? `<video src="${d.video}" muted loop playsinline autoplay preload="metadata"></video>`
+        : Paper.card(d)}</div><span>${d.name}</span></div>`).join("");
+      cf.querySelectorAll("video").forEach((v) => v.addEventListener("error", () => { v.closest(".cf-item").remove(); update(); }, { once: true }));
+      cf.querySelectorAll(".cf-item").forEach((el) => el.onclick = () => { userTouched = true; el.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); });
+      requestAnimationFrame(() => { const items = cf.querySelectorAll(".cf-item"); const mid = items[Math.min(2, items.length - 1)]; cf.scrollLeft = mid.offsetLeft - (cf.clientWidth - mid.offsetWidth) / 2; update(); });
+    }
+    function update() {
+      const c = cf.scrollLeft + cf.clientWidth / 2; let best = null, bd = 1e9;
+      cf.querySelectorAll(".cf-item").forEach((el) => {
+        const d = (el.offsetLeft + el.offsetWidth / 2 - c) / (el.offsetWidth + 26), a = Math.min(Math.abs(d), 2.2);
+        el.style.transform = `translateY(${a * 34}px) scale(${1 - a * .1})`;
+        el.style.opacity = 1 - a * .18;
+        el.classList.remove("on");
+        if (Math.abs(d) < bd) { bd = Math.abs(d); best = el; }
+      });
+      if (best) { best.classList.add("on"); const d = sets[curSet][+best.dataset.i]; label.textContent = d ? d.tag : ""; }
+    }
+    cf.addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
+    ["pointerdown", "wheel", "touchstart"].forEach((ev) => cf.addEventListener(ev, () => (userTouched = true), { passive: true }));
+    document.querySelectorAll(".collection .tabs button").forEach((b) => b.onclick = () => {
+      document.querySelectorAll(".collection .tabs button").forEach((x) => x.classList.toggle("on", x === b)); build(b.dataset.set);
+    });
+    build("inv");
+    addEventListener("resize", update);
+    if (!reduce) timer = setInterval(() => {
+      if (userTouched) return;
+      const on = cf.querySelector(".cf-item.on"), next = on && (on.nextElementSibling || cf.firstElementChild);
+      if (next) cf.scrollTo({ left: next.offsetLeft - (cf.clientWidth - next.offsetWidth) / 2, behavior: "smooth" });
+    }, 3200);
+  }
 
   /* ---------- envelope demos ---------- */
   const env = $("#env"), tabs = document.querySelectorAll(".tabs button");

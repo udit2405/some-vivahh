@@ -41,7 +41,7 @@ nav.main .btn{white-space:nowrap}
 @keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
 
 /* haveli animation */
-#haveli .build{transform-box:fill-box;transform-origin:50% 100%;opacity:0;animation:build 1.3s cubic-bezier(.2,.8,.2,1) forwards}
+#haveli .build{filter:url(#pc2);transform-box:fill-box;transform-origin:50% 100%;opacity:0;animation:build 1.3s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes build{from{opacity:0;transform:translateY(120px)}to{opacity:1;transform:none}}
 #haveli .win-glow{opacity:0;animation:light .8s ease-out forwards,flick 4s ease-in-out infinite}
 @keyframes light{to{opacity:1}}
@@ -165,3 +165,19 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   .reveal{opacity:1;transform:none}.hero h1,.hero .tag,.hero .cta{opacity:1;animation:none}
   #haveli *,.strip .track{animation:none!important}#haveli .build,#haveli .win-glow,#haveli .env{opacity:1;transform:none}
 }
+
+/* ---------- collection coverflow ---------- */
+.collection{padding:80px 0 70px;overflow:hidden}
+.tabs.light button{color:var(--ink);border-color:var(--line)}
+.tabs.light button.on{background:var(--wine);color:#fff;border-color:var(--wine)}
+.collection .tabs{margin:0 0 10px}
+.cf{position:relative;display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:40px calc(50% - 105px) 60px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cf::-webkit-scrollbar{display:none}
+.cf-item{flex:none;width:210px;scroll-snap-align:center;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .45s;cursor:pointer;text-align:center}
+.cf-item .ph{aspect-ratio:180/380;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 22px 40px -18px rgba(60,20,20,.45),0 2px 6px rgba(60,20,20,.12);border:5px solid #fff}
+.cf-item .ph svg,.cf-item .ph video{width:100%;height:100%;object-fit:cover;display:block}
+.cf-item span{display:block;margin-top:16px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.cf-item.on span{color:var(--maroon)}
+.cf-label{text-align:center;font-family:var(--serif);font-style:italic;font-size:18px;color:var(--muted);min-height:28px}
+.cf-item .badge{position:absolute;margin:10px;padding:3px 9px;border-radius:999px;background:var(--wine);color:#fff;font-size:10px;letter-spacing:.1em}
+.cf-item{position:relative}

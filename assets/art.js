@@ -86,6 +86,8 @@
       ? Array.from({ length: 14 }, () => `<circle class="twinkle" style="--s:${(r() * 2).toFixed(1)}s" cx="${(r() * 320).toFixed(0)}" cy="${(r() * 120).toFixed(0)}" r="1.4" fill="#fff"/>`).join("")
       : "";
     return `<svg viewBox="0 0 320 380" xmlns="http://www.w3.org/2000/svg" class="scene" role="img" aria-hidden="true">
+      <defs><filter id="pcs" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2.4" stdDeviation="1.8" flood-color="#3a1a10" flood-opacity=".3"/></filter>
+      <filter id="grs" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .1 0"/></filter></defs>
       <rect width="320" height="380" fill="${c.sky}"/>
       ${star}
       <circle class="sunrise" ${d(.1)} cx="160" cy="${c.orbY}" r="44" fill="${c.orb}"/>
@@ -103,6 +105,7 @@
       ${person(208, 306, c.c2 === c.c1 ? "#d9a441" : c.c2, c.c1, "#c8946a", "#2a1a12", false, 2.4, true)}
       ${diya(70, 346, 3.0)}${diya(250, 346, 3.1)}${diya(160, 350, 3.2)}
       ${butterflies(c)}
+      <rect class="grain" width="320" height="380" filter="url(#grs)"/>
     </svg>`;
   };
 
