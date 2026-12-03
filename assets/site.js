@@ -73,7 +73,7 @@
   const cf = $("#cf");
   if (cf && window.Paper) {
     // Video designs: a card is dropped automatically if its file is missing.
-    const VIDEO_DESIGNS = [{ name: "Gulabi Dwaar", tag: "Embossed ivory doors open onto a garden of carnations", video: "assets/designs/gulabi-dwaar.mp4", set: "inv" }];
+    const VIDEO_DESIGNS = [{ name: "Gulabi Dwaar", tag: "Embossed ivory doors open onto a garden of carnations", video: "assets/designs/gulabi-dwaar.mp4?v=2", set: "inv" }];
     const sets = {
       inv: VIDEO_DESIGNS.filter((v) => v.set === "inv").concat(Paper.designs),
       std: Paper.saveTheDates
@@ -83,7 +83,7 @@
     count.textContent = `${sets.inv.length} invitations · ${sets.std.length} save the dates`;
     function build(k) {
       curSet = k;
-      cf.innerHTML = sets[k].map((d, i) => `<div class="cf-item" data-i="${i}">${d.video ? '<em class="badge">MOTION</em>' : ""}<div class="ph">${d.video
+      cf.innerHTML = sets[k].map((d, i) => `<div class="cf-item${d.video ? " vid" : ""}" data-i="${i}">${d.video ? '<em class="badge">MOTION</em>' : ""}<div class="ph">${d.video
         ? `<video src="${d.video}" muted loop playsinline autoplay preload="metadata"></video>`
         : Paper.card(d)}</div><span>${d.name}</span></div>`).join("");
       cf.querySelectorAll("video").forEach((v) => v.addEventListener("error", () => { v.closest(".cf-item").remove(); update(); }, { once: true }));
