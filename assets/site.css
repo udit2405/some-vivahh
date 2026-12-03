@@ -23,7 +23,8 @@ h3{font-size:24px}
 header.site{position:sticky;top:0;z-index:20;background:rgba(251,246,238,.96);border-bottom:1px solid var(--line)}
 header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
 .logo{font-family:var(--serif);font-size:28px;font-weight:700;text-decoration:none;color:var(--maroon)}
-.logo span{color:var(--gold)}
+.logo{display:flex;flex-direction:column;line-height:1}
+.logo small{font-family:var(--sans);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-top:3px}
 nav.main{display:flex;gap:28px;align-items:center;font-size:14px}
 nav.main a{text-decoration:none;color:var(--muted)}
 nav.main a:hover{color:var(--ink)}

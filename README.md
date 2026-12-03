@@ -1,4 +1,4 @@
-# Shubh Invites
+# Some Vivahh by GroomFit
 
 A static website for selling Hindu wedding invitation websites, plus a working 3D "book" invite template.
 
